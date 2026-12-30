@@ -1218,8 +1218,10 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
           </div>
         </div>
         <div class="btn-stack">
-          <button class="primary-btn" onclick="window.__startStage(${round.stage})">আবার খেলো</button>
-          ${round.stage < STAGES.length ? `<button class="secondary-btn" onclick="window.__startStage(${nextSt})">পরের ধাপে যাও →</button>` : ''}
+          ${round.stage < STAGES.length
+            ? `<button class="primary-btn" onclick="window.__startStage(${nextSt})">পরের ধাপে যাও →</button>
+          <button class="secondary-btn" onclick="window.__startStage(${round.stage})">আবার খেলো</button>`
+            : `<button class="primary-btn" onclick="window.__startStage(${round.stage})">আবার খেলো</button>`}
           <button class="secondary-btn" onclick="window.__goHome()">সব ধাপ দেখো</button>
         </div>
       </div>
