@@ -747,7 +747,10 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       tray: [],
       placed: [], // array of characters (reusable tiles)
       hadMistake: false,
+      everMistake: false,
       usedHint: false,
+      everAssisted: false,
+      fromMemoryRetry: false,
       hintsUsed: 0,
       hintChar: null,
       status: 'playing', // 'playing' | 'try' | 'ok'
@@ -773,11 +776,20 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     round.tray = buildTray(w);
     round.placed = [];
     round.hadMistake = false;
+    round.everMistake = false;
     round.usedHint = false;
+    round.everAssisted = false;
+    round.fromMemoryRetry = false;
     round.hintsUsed = 0;
     round.hintChar = null;
     round.status = 'playing';
     round.feedback = '';
+  }
+
+  function reshuffleTray() {
+    const letters = shuffle(round.tray.filter(x => !x.isKar));
+    const kars = shuffle(round.tray.filter(x => x.isKar));
+    round.tray = [...letters, ...kars];
   }
 
   function tapTrayTile(ch) {
@@ -829,6 +841,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     const nextChar = round.target[round.placed.length];
     if (!nextChar) return;
     round.usedHint = true;
+    round.everAssisted = true;
     round.hintsUsed += 1;
     round.hintChar = nextChar;
     round.status = 'playing';
@@ -838,11 +851,42 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
   function checkWord() {
     const curRound = round;
-    const w = round.items[round.idx];
+    const curIdx = round.idx;
+    const w = round.items[curIdx];
     const built = composeWord(round.placed);
     const expected = composeWord(round.target);
     if (built === expected) {
-      const wasFirst = !round.hadMistake && !round.usedHint;
+      if (round.usedHint) {
+        // Finished with help: show completed word briefly, then reset & reshuffle so child writes it from memory
+        round.status = 'ok';
+        round.feedback = 'ভালো! এবার সাহায্য ছাড়া নিজে লেখো...';
+        fxOk();
+        render();
+        playMp3(w.id, w.w);
+        setTimeout(() => {
+          if (round !== curRound || screen !== 'round' || round.idx !== curIdx) return;
+          round.placed = [];
+          round.hadMistake = false;
+          round.usedHint = false;
+          round.hintsUsed = 0;
+          round.hintChar = null;
+          round.fromMemoryRetry = true;
+          round.status = 'playing';
+          round.feedback = 'এবার নিজে থেকে লেখো!';
+          reshuffleTray();
+          render();
+          if (state.autoSpeak) {
+            setTimeout(() => {
+              if (round === curRound && screen === 'round' && round.idx === curIdx) {
+                playMp3(w.id, w.w);
+              }
+            }, 180);
+          }
+        }, 1500);
+        return;
+      }
+
+      const wasFirst = !round.everMistake && !round.everAssisted;
       round.status = 'ok';
       if (wasFirst) round.firstTryCount += 1;
       const praises = ['খুব ভালো!', 'দারুণ!', 'সাবাশ!', 'একদম ঠিক!'];
@@ -895,6 +939,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     } else {
       const firstMiss = !round.hadMistake;
       round.hadMistake = true;
+      round.everMistake = true;
       round.status = 'try';
       round.feedback = 'আবার চেষ্টা করো — মুছে আবার সাজাও!';
       fxWrong();

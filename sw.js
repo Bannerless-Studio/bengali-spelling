@@ -1,4 +1,4 @@
-const CACHE = 'bengali-spelling-v2';
+const CACHE = 'bengali-spelling-v3';
 const ASSETS = [
   './',
   './index.html',
