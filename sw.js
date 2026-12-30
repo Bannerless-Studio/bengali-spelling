@@ -1,4 +1,4 @@
-const CACHE = 'bengali-spelling-v3';
+const CACHE = 'bengali-spelling-v4';
 const ASSETS = [
   './',
   './index.html',
@@ -9,7 +9,7 @@ const ASSETS = [
   './audio/praise4.mp3',
   './audio/try.mp3'
 ];
-for (let i = 1; i <= 100; i++) {
+for (let i = 1; i <= 200; i++) {
   ASSETS.push(`./audio/w${String(i).padStart(3, '0')}.mp3`);
 }
 

@@ -23,6 +23,9 @@
   --amber:#b45309;
   --amber-bg:#fef5e7;
   --amber-border:#f1cc8c;
+  --indigo:#3730a3;
+  --indigo-bg:#eef2ff;
+  --indigo-border:#c7d2fe;
   --coral:#d64545;
   --coral-soft:#fdeeee;
   --shadow:0 2px 10px rgba(20,25,24,0.05);
@@ -192,6 +195,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 }
 .slot.filled{border-style:solid;border-color:#b8c7c0;background:var(--surface-2);cursor:pointer}
 .slot.filled.kar{background:var(--amber-bg);border-color:var(--amber-border);color:var(--amber)}
+.slot.filled.conj{background:var(--indigo-bg);border-color:var(--indigo-border);color:var(--indigo)}
 .slot.filled.ok{background:var(--accent);border-color:var(--accent-dark);color:#fff}
 .slot.filled.wrong-pos{background:var(--amber-bg);border-color:#e59a2e;color:var(--amber)}
 
@@ -227,6 +231,12 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   box-shadow:0 3px 0 #e6be78;color:var(--amber);
 }
 .tile.kar:active:not(:disabled){box-shadow:0 1px 0 #e6be78}
+.tile.conj{
+  background:var(--indigo-bg);border-color:var(--indigo-border);
+  box-shadow:0 3px 0 #b7c3f8;color:var(--indigo);
+}
+.tile.conj:active:not(:disabled){box-shadow:0 1px 0 #b7c3f8}
+.tile.conj .tile-sub{color:var(--indigo)}
 .tile.used{opacity:0.24;box-shadow:none;transform:none;cursor:default}
 .tile.hint{
   border-color:var(--accent);
@@ -378,21 +388,27 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     '\u09c0': { disp: '◌ী', name: 'ঈ-কার' },
     '\u09c1': { disp: '◌ু', name: 'উ-কার' },
     '\u09c2': { disp: '◌ূ', name: 'ঊ-কার' },
+    '\u09c3': { disp: '◌ৃ', name: 'ঋ-কার' },
     '\u09c7': { disp: '◌ে', name: 'এ-কার' },
     '\u09c8': { disp: '◌ৈ', name: 'ঐ-কার' },
     '\u09cb': { disp: '◌ো', name: 'ও-কার' },
     '\u09cc': { disp: '◌ৌ', name: 'ঔ-কার' },
-    '\u0981': { disp: '◌ঁ', name: 'চন্দ্রবিন্দু' }
+    '\u0981': { disp: '◌ঁ', name: 'চন্দ্রবিন্দু' },
+    '\u0982': { disp: '◌ং', name: 'অনুস্বার' }
   };
   const KARS = Object.keys(KAR_INFO);
-  const LETTER_POOL = ['ক','খ','গ','ঘ','চ','ছ','জ','ট','ড','ত','দ','ন','প','ফ','ব','ভ','ম','র','ল','শ','স','হ','ড়','য়','আ','ই','উ'];
+  const LETTER_POOL = ['ক','খ','গ','ঘ','ঙ','চ','ছ','জ','ট','ড','ত','থ','দ','ধ','ন','প','ফ','ব','ভ','ম','র','ল','শ','স','হ','ড়','য়','আ','ই','উ'];
+  const CONJUNCT_POOL = ['ম্ম','ব্ব','চ্চ','ট্ট','ন্ন','ল্ল','ক্ক','গ্র','প্র','ব্য','ট্র','ড্র','র্য','র্ষ','র্ব','ত্র','ক্র','দ্ম','স্ব','জ্ব','স্ক','ষ্ট','স্ত','ন্ধ','ন্দ','ঙ্গ','ণ্ট','ন্ড','ল্প','প্ত','ক্ত','শ্চ','ক্ষ','জ্ঞ','ঙ্ক','ম্প','ম্ব'];
 
   const STAGES = [
     { id: 1, title: '২ অক্ষর · কার ছাড়া', sub: 'আম, বই, জল, ফল, ঘর...' },
     { id: 2, title: '৩ অক্ষর · কার ছাড়া', sub: 'কলম, কমল, লবণ, শহর...' },
     { id: 3, title: 'আ-কার, ই-কার ও ঈ-কার', sub: 'মা, মাছ, ছাতা, পাখি, বাড়ি...' },
     { id: 4, title: 'উ-কার, এ-কার, ও-কার ও ঁ', sub: 'ফুল, পুতুল, চোখ, চাঁদ, নৌকা...' },
-    { id: 5, title: 'বড় সহজ শব্দ', sub: 'আকাশ, পাহাড়, কাঁঠাল, পতাকা...' }
+    { id: 5, title: 'বড় সহজ শব্দ', sub: 'আকাশ, পাহাড়, কাঁঠাল, পতাকা...' },
+    { id: 6, title: 'ঊ, ঋ, ঐ, ঔ-কার ও ং', sub: 'ময়ূর, সৈনিক, মৌমাছি, কৃষক, চিংড়ি...' },
+    { id: 7, title: 'যুক্তবর্ণ (১) · দ্বিত্ব ও ফলা', sub: 'আম্মা, বাচ্চা, গ্রাম, ট্রেন, সূর্য...' },
+    { id: 8, title: 'যুক্তবর্ণ (২) · দৈনন্দিন শব্দ', sub: 'স্কুল, মিষ্টি, বৃষ্টি, বন্ধু, জঙ্গল...' }
   ];
 
   // 100 curated concrete everyday words matching audio/w001.mp3..w100.mp3
@@ -502,24 +518,134 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     { id:'w097', w:'জিরাফ', s:5, ic:'🦒', en:'giraffe' },
     { id:'w098', w:'বিমান', s:5, ic:'✈️', en:'aeroplane' },
     { id:'w099', w:'জাহাজ', s:5, ic:'🚢', en:'ship' },
-    { id:'w100', w:'পতাকা', s:5, ic:'🇧🇩', en:'flag' }
+    { id:'w100', w:'পতাকা', s:5, ic:'🇧🇩', en:'flag' },
+    // Stages 6-8: 100 extra curated words (w101..w200)
+    { id:'w101', w:'ময়ূর', s:6, ic:'🦚', en:'peacock' },
+    { id:'w102', w:'ধূপ', s:6, ic:'🕯️', en:'incense' },
+    { id:'w103', w:'কূপ', s:6, ic:'🕳️', en:'well' },
+    { id:'w104', w:'নূপুর', s:6, ic:'🔔', en:'anklet' },
+    { id:'w105', w:'তূলা', s:6, ic:'☁️', en:'cotton' },
+    { id:'w106', w:'মূলো', s:6, ic:'🥕', en:'radish' },
+    { id:'w107', w:'শূল', s:6, ic:'🔱', en:'trident' },
+    { id:'w108', w:'সৈনিক', s:6, ic:'💂', en:'soldier' },
+    { id:'w109', w:'বৈঠা', s:6, ic:'🛶', en:'oar' },
+    { id:'w110', w:'তৈরি', s:6, ic:'🛠️', en:'ready / made' },
+    { id:'w111', w:'মৈনা', s:6, ic:'🐦', en:'myna bird' },
+    { id:'w112', w:'মৌমাছি', s:6, ic:'🐝', en:'honeybee' },
+    { id:'w113', w:'মৌচাক', s:6, ic:'🍯', en:'honeycomb' },
+    { id:'w114', w:'দৌড়', s:6, ic:'🏃', en:'run / race' },
+    { id:'w115', w:'পৌষ', s:6, ic:'❄️', en:'winter month' },
+    { id:'w116', w:'কৃষক', s:6, ic:'🧑‍🌾', en:'farmer' },
+    { id:'w117', w:'মৃগ', s:6, ic:'🦌', en:'deer' },
+    { id:'w118', w:'গৃহ', s:6, ic:'🏡', en:'home' },
+    { id:'w119', w:'তৃণ', s:6, ic:'🌿', en:'grass' },
+    { id:'w120', w:'রঙ', s:6, ic:'🎨', en:'colour' },
+    { id:'w121', w:'শিং', s:6, ic:'🦏', en:'horn' },
+    { id:'w122', w:'চিংড়ি', s:6, ic:'🦐', en:'prawn' },
+    { id:'w123', w:'মাংস', s:6, ic:'🍖', en:'meat' },
+    { id:'w124', w:'বাঁশি', s:6, ic:'🪈', en:'flute' },
+    { id:'w125', w:'হাঁড়ি', s:6, ic:'🍲', en:'cooking pot' },
+    { id:'w126', w:'কাঁকড়া', s:6, ic:'🦀', en:'crab' },
+    { id:'w127', w:'পেঁচা', s:6, ic:'🦉', en:'owl' },
+    { id:'w128', w:'দাঁত', s:6, ic:'🦷', en:'tooth' },
+    { id:'w129', w:'কাঁটা', s:6, ic:'🌵', en:'thorn' },
+    { id:'w130', w:'সাঁকো', s:6, ic:'🌉', en:'bamboo bridge' },
+    { id:'w131', w:'আম্মা', s:7, ic:'👩', en:'mum' },
+    { id:'w132', w:'আব্বা', s:7, ic:'👨', en:'dad' },
+    { id:'w133', w:'বাচ্চা', s:7, ic:'👶', en:'baby / child' },
+    { id:'w134', w:'ছোট্ট', s:7, ic:'🐣', en:'tiny' },
+    { id:'w135', w:'রান্না', s:7, ic:'🍳', en:'cooking' },
+    { id:'w136', w:'কান্না', s:7, ic:'😢', en:'crying' },
+    { id:'w137', w:'লাড্ডু', s:7, ic:'🍡', en:'laddu sweet' },
+    { id:'w138', w:'মাল্লা', s:7, ic:'⛵', en:'boatman' },
+    { id:'w139', w:'ধাক্কা', s:7, ic:'💨', en:'push' },
+    { id:'w140', w:'ঠাট্টা', s:7, ic:'😄', en:'joke' },
+    { id:'w141', w:'হল্লা', s:7, ic:'🎉', en:'cheer / fun' },
+    { id:'w142', w:'রসগোল্লা', s:7, ic:'🍡', en:'roshogolla' },
+    { id:'w143', w:'পান্না', s:7, ic:'💚', en:'emerald' },
+    { id:'w144', w:'চক্কর', s:7, ic:'🔄', en:'spin / circle' },
+    { id:'w145', w:'গ্রাম', s:7, ic:'🌾', en:'village' },
+    { id:'w146', w:'প্রজাপতি', s:7, ic:'🦋', en:'butterfly' },
+    { id:'w147', w:'ব্যাঙ', s:7, ic:'🐸', en:'frog' },
+    { id:'w148', w:'ব্যাগ', s:7, ic:'🎒', en:'bag' },
+    { id:'w149', w:'ট্রেন', s:7, ic:'🚆', en:'train' },
+    { id:'w150', w:'ট্রাক', s:7, ic:'🚚', en:'lorry / truck' },
+    { id:'w151', w:'ড্রাম', s:7, ic:'🥁', en:'drum' },
+    { id:'w152', w:'সূর্য', s:7, ic:'☀️', en:'sun' },
+    { id:'w153', w:'বর্ষা', s:7, ic:'🌧️', en:'monsoon' },
+    { id:'w154', w:'পর্বত', s:7, ic:'🏔️', en:'mountain' },
+    { id:'w155', w:'ছাত্র', s:7, ic:'🧑‍🎓', en:'student' },
+    { id:'w156', w:'পত্র', s:7, ic:'✉️', en:'letter' },
+    { id:'w157', w:'চক্র', s:7, ic:'☸️', en:'wheel' },
+    { id:'w158', w:'পদ্ম', s:7, ic:'🪷', en:'lotus' },
+    { id:'w159', w:'স্বপ্ন', s:7, ic:'💭', en:'dream' },
+    { id:'w160', w:'জ্বর', s:7, ic:'🤒', en:'fever' },
+    { id:'w161', w:'ধ্বনি', s:7, ic:'🔊', en:'sound' },
+    { id:'w162', w:'বজ্র', s:7, ic:'⚡', en:'thunderbolt' },
+    { id:'w163', w:'প্রদীপ', s:7, ic:'🪔', en:'lamp' },
+    { id:'w164', w:'চিত্র', s:7, ic:'🖼️', en:'picture' },
+    { id:'w165', w:'মিত্র', s:7, ic:'🤝', en:'friend' },
+    { id:'w166', w:'স্কুল', s:8, ic:'🏫', en:'school' },
+    { id:'w167', w:'মিষ্টি', s:8, ic:'🍬', en:'sweet' },
+    { id:'w168', w:'বৃষ্টি', s:8, ic:'🌧️', en:'rain' },
+    { id:'w169', w:'রাস্তা', s:8, ic:'🛣️', en:'road' },
+    { id:'w170', w:'বস্তা', s:8, ic:'🛍️', en:'sack' },
+    { id:'w171', w:'বন্ধু', s:8, ic:'👫', en:'friend' },
+    { id:'w172', w:'গন্ধ', s:8, ic:'👃', en:'smell' },
+    { id:'w173', w:'সুন্দর', s:8, ic:'✨', en:'beautiful' },
+    { id:'w174', w:'জঙ্গল', s:8, ic:'🌴', en:'jungle' },
+    { id:'w175', w:'ঘণ্টা', s:8, ic:'🔔', en:'bell' },
+    { id:'w176', w:'ঠান্ডা', s:8, ic:'🧊', en:'cold' },
+    { id:'w177', w:'গল্প', s:8, ic:'📖', en:'story' },
+    { id:'w178', w:'অল্প', s:8, ic:'🤏', en:'a little' },
+    { id:'w179', w:'শিল্প', s:8, ic:'🎨', en:'art' },
+    { id:'w180', w:'সপ্তাহ', s:8, ic:'📅', en:'week' },
+    { id:'w181', w:'শক্ত', s:8, ic:'🪨', en:'hard' },
+    { id:'w182', w:'পশ্চিম', s:8, ic:'🧭', en:'west' },
+    { id:'w183', w:'দক্ষিণ', s:8, ic:'🧭', en:'south' },
+    { id:'w184', w:'পেন্সিল', s:8, ic:'✏️', en:'pencil' },
+    { id:'w185', w:'বিস্কুট', s:8, ic:'🍪', en:'biscuit' },
+    { id:'w186', w:'ডাক্তার', s:8, ic:'🩺', en:'doctor' },
+    { id:'w187', w:'পাণ্ডা', s:8, ic:'🐼', en:'panda' },
+    { id:'w188', w:'লঙ্কা', s:8, ic:'🌶️', en:'chilli' },
+    { id:'w189', w:'শঙ্খ', s:8, ic:'🐚', en:'conch shell' },
+    { id:'w190', w:'চন্দন', s:8, ic:'🪵', en:'sandalwood' },
+    { id:'w191', w:'পুষ্প', s:8, ic:'🌸', en:'flower' },
+    { id:'w192', w:'পুস্তক', s:8, ic:'📚', en:'book' },
+    { id:'w193', w:'অঙ্ক', s:8, ic:'🔢', en:'maths' },
+    { id:'w194', w:'রক্ষা', s:8, ic:'🛡️', en:'protection' },
+    { id:'w195', w:'শিক্ষা', s:8, ic:'🎓', en:'education' },
+    { id:'w196', w:'বিজ্ঞান', s:8, ic:'🔬', en:'science' },
+    { id:'w197', w:'সন্ধ্যা', s:8, ic:'🌆', en:'evening' },
+    { id:'w198', w:'উল্টো', s:8, ic:'🔄', en:'upside down' },
+    { id:'w199', w:'বাক্স', s:8, ic:'📦', en:'box' },
+    { id:'w200', w:'কম্বল', s:8, ic:'🛌', en:'blanket' }
   ];
 
-  // Split Bengali word into tappable letter + kar tiles, keeping precomposed ড়/ঢ়/য় intact
+  // Split Bengali word into tappable letter, conjunct (যুক্তবর্ণ), and kar tiles; keep precomposed ড়/ঢ়/য় intact
+  function isConjunct(ch) {
+    return ch.includes('\u09cd');
+  }
+
   function toTiles(str) {
     const raw = [...str];
     const out = [];
-    for (let i = 0; i < raw.length; i++) {
-      const ch = raw[i];
-      if (ch === '\u09bc' && out.length) {
-        const prev = out[out.length - 1];
-        if (prev === 'ড') out[out.length - 1] = '\u09dc';
-        else if (prev === 'ঢ') out[out.length - 1] = '\u09dd';
-        else if (prev === 'য') out[out.length - 1] = '\u09df';
-        else out.push(ch);
+    let i = 0;
+    while (i < raw.length) {
+      let ch = raw[i];
+      if (raw[i + 1] === '\u09bc') {
+        if (ch === 'ড') { ch = '\u09dc'; i += 2; }
+        else if (ch === 'ঢ') { ch = '\u09dd'; i += 2; }
+        else if (ch === 'য') { ch = '\u09df'; i += 2; }
+        else { i += 1; }
       } else {
-        out.push(ch);
+        i += 1;
       }
+      while (i < raw.length && raw[i] === '\u09cd' && i + 1 < raw.length) {
+        ch += raw[i] + raw[i + 1];
+        i += 2;
+      }
+      out.push(ch);
     }
     return out;
   }
@@ -660,33 +786,45 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     const target = toTiles(wordObj.w);
     const practiced = wordCleanHits(wordObj.id) >= 1;
     const uniqueChars = [...new Set(target)];
-    const items = uniqueChars.map(ch => ({ ch, isKar: !!KAR_INFO[ch] }));
+    const items = uniqueChars.map(ch => ({ ch, isKar: !!KAR_INFO[ch], isConj: isConjunct(ch) }));
     const usedChars = new Set(uniqueChars);
 
     // Letter distractors (more on practiced words; tiles stay reusable)
     const candLetters = shuffle(LETTER_POOL.filter(c => !usedChars.has(c)));
-    const targetLetterCount = uniqueChars.filter(c => !KAR_INFO[c]).length;
-    const extraLetters = (targetLetterCount <= 2 ? 4 : 3) + (practiced ? 2 : 0);
+    const targetLetterCount = uniqueChars.filter(c => !KAR_INFO[c] && !isConjunct(c)).length;
+    const baseLetters = wordObj.s >= 7 ? 2 : (targetLetterCount <= 2 ? 4 : 3);
+    const extraLetters = baseLetters + (practiced ? 2 : 0);
     for (let i = 0; i < extraLetters && i < candLetters.length; i++) {
-      items.push({ ch: candLetters[i], isKar: false });
+      items.push({ ch: candLetters[i], isKar: false, isConj: false });
     }
 
-    // Kar distractors for stages 3-5
-    if (wordObj.s >= 3) {
-      const stageKars = wordObj.s === 3
-        ? ['\u09be','\u09bf','\u09c0','\u09c1']
-        : ['\u09be','\u09bf','\u09c0','\u09c1','\u09c7','\u09cb','\u09cc','\u0981'];
-      const candKars = shuffle(stageKars.filter(k => !usedChars.has(k)));
-      const extraKars = 2 + (practiced ? 1 : 0);
-      for (let i = 0; i < extraKars && i < candKars.length; i++) {
-        items.push({ ch: candKars[i], isKar: true });
+    // Conjunct distractors for stages 7-8
+    if (wordObj.s >= 7) {
+      const candConj = shuffle(CONJUNCT_POOL.filter(c => !usedChars.has(c)));
+      const extraConj = 1 + (practiced ? 1 : 0);
+      for (let i = 0; i < extraConj && i < candConj.length; i++) {
+        items.push({ ch: candConj[i], isKar: false, isConj: true });
       }
     }
 
-    // Put letters first then kars (shuffled within each group)
-    const letters = shuffle(items.filter(x => !x.isKar));
+    // Kar distractors for stages 3-8
+    if (wordObj.s >= 3) {
+      let stageKars;
+      if (wordObj.s === 3) stageKars = ['\u09be','\u09bf','\u09c0','\u09c1'];
+      else if (wordObj.s <= 5) stageKars = ['\u09be','\u09bf','\u09c0','\u09c1','\u09c7','\u09cb','\u09cc','\u0981'];
+      else stageKars = ['\u09be','\u09bf','\u09c0','\u09c1','\u09c2','\u09c3','\u09c7','\u09c8','\u09cb','\u09cc','\u0981','\u0982'];
+      const candKars = shuffle(stageKars.filter(k => !usedChars.has(k)));
+      const extraKars = 2 + (practiced ? 1 : 0);
+      for (let i = 0; i < extraKars && i < candKars.length; i++) {
+        items.push({ ch: candKars[i], isKar: true, isConj: false });
+      }
+    }
+
+    // Order: plain letters -> conjuncts -> kars (shuffled within each family)
+    const letters = shuffle(items.filter(x => !x.isKar && !x.isConj));
+    const conjs = shuffle(items.filter(x => x.isConj));
     const kars = shuffle(items.filter(x => x.isKar));
-    return [...letters, ...kars];
+    return [...letters, ...conjs, ...kars];
   }
 
   function stageMastery(stageId) {
@@ -696,11 +834,11 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   }
 
   function recommendedStage() {
-    for (let s = 1; s <= 5; s++) {
+    for (let s = 1; s <= STAGES.length; s++) {
       const m = stageMastery(s);
       if (m.mastered < Math.ceil(m.total * 0.6)) return s;
     }
-    return 5;
+    return STAGES.length;
   }
 
   function getWeakWords() {
@@ -787,9 +925,10 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   }
 
   function reshuffleTray() {
-    const letters = shuffle(round.tray.filter(x => !x.isKar));
+    const letters = shuffle(round.tray.filter(x => !x.isKar && !x.isConj));
+    const conjs = shuffle(round.tray.filter(x => x.isConj));
     const kars = shuffle(round.tray.filter(x => x.isKar));
-    round.tray = [...letters, ...kars];
+    round.tray = [...letters, ...conjs, ...kars];
   }
 
   function tapTrayTile(ch) {
@@ -997,8 +1136,10 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       const ch = placed[i];
       if (ch) {
         const isKar = !!KAR_INFO[ch];
+        const isConj = isConjunct(ch);
         const cls = ['slot', 'filled'];
         if (isKar) cls.push('kar');
+        if (isConj) cls.push('conj');
         if (round.status === 'ok') cls.push('ok');
         const disp = isKar ? KAR_INFO[ch].disp : ch;
         slotsHtml += `<button class="${cls.join(' ')}" onclick="window.__rmSlot(${i})" aria-label="মুছো">${disp}</button>`;
@@ -1007,14 +1148,17 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       }
     }
 
-    const showKarLabels = wordCleanHits(w.id) === 0;
+    const showLabels = wordCleanHits(w.id) === 0;
     const trayHtml = round.tray.map((t, idx) => {
       const isHint = round.hintChar === t.ch;
       const cls = ['tile'];
       if (t.isKar) cls.push('kar');
+      if (t.isConj) cls.push('conj');
       if (isHint) cls.push('hint');
       const disp = t.isKar ? KAR_INFO[t.ch].disp : t.ch;
-      const sub = t.isKar && showKarLabels ? `<span class="tile-sub">${KAR_INFO[t.ch].name}</span>` : '';
+      let sub = '';
+      if (showLabels && t.isKar) sub = `<span class="tile-sub">${KAR_INFO[t.ch].name}</span>`;
+      else if (showLabels && t.isConj) sub = `<span class="tile-sub">${t.ch.split('\u09cd').join('+')}</span>`;
       return `<button class="${cls.join(' ')}" data-ch="${t.ch}" ${round.status === 'ok' ? 'disabled' : ''} onclick="window.__tapTile(${idx})">
         <span class="tile-char">${disp}</span>${sub}
       </button>`;
@@ -1053,7 +1197,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   }
 
   function renderComplete() {
-    const nextSt = Math.min(5, round.stage + 1);
+    const nextSt = Math.min(STAGES.length, round.stage + 1);
     return `
       <div class="card complete-card">
         <div class="trophy">🌟</div>
@@ -1075,7 +1219,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
         </div>
         <div class="btn-stack">
           <button class="primary-btn" onclick="window.__startStage(${round.stage})">আবার খেলো</button>
-          ${round.stage < 5 ? `<button class="secondary-btn" onclick="window.__startStage(${nextSt})">পরের ধাপে যাও →</button>` : ''}
+          ${round.stage < STAGES.length ? `<button class="secondary-btn" onclick="window.__startStage(${nextSt})">পরের ধাপে যাও →</button>` : ''}
           <button class="secondary-btn" onclick="window.__goHome()">সব ধাপ দেখো</button>
         </div>
       </div>
