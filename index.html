@@ -116,7 +116,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .stage-count{font-size:13px;font-weight:700;color:var(--muted);flex-shrink:0}
 
 /* Play Screen */
-.play-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.play-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .back-btn{
   width:40px;height:40px;border-radius:12px;background:var(--surface);border:1px solid var(--border);
   display:grid;place-items:center;flex-shrink:0;font-size:18px;
@@ -128,12 +128,12 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .round-count{font-size:14px;font-weight:700;color:var(--muted);min-width:34px;text-align:right}
 
 .picture-card{
-  background:var(--surface);border:1px solid var(--border);border-radius:22px;
-  box-shadow:var(--shadow);padding:18px 16px 20px;margin-bottom:14px;
+  background:var(--surface);border:1px solid var(--border);border-radius:20px;
+  box-shadow:var(--shadow);padding:12px 14px 14px;margin-bottom:10px;
   display:flex;flex-direction:column;align-items:center;
 }
 .picture-top{
-  width:100%;display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;
+  width:100%;display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;
 }
 .stage-tag{
   font-size:12px;font-weight:600;color:var(--muted);background:var(--surface-2);
@@ -141,45 +141,53 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 }
 .speak-btn{
   display:inline-flex;align-items:center;gap:6px;
-  height:42px;padding:0 16px;border-radius:999px;
-  background:var(--accent-soft);color:var(--accent-dark);font-weight:700;font-size:15px;
+  height:38px;padding:0 14px;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent-dark);font-weight:700;font-size:14px;
 }
 .speak-btn:active{transform:scale(0.94)}
 
 .emoji-stage{
-  width:116px;height:116px;border-radius:28px;background:var(--bg);border:1.5px solid var(--border);
-  display:grid;place-items:center;font-size:66px;line-height:1;margin:6px 0 8px;
+  width:84px;height:84px;border-radius:22px;background:var(--bg);border:1.5px solid var(--border);
+  display:grid;place-items:center;font-size:48px;line-height:1;margin:2px 0 6px;
   cursor:pointer;transition:transform .12s;
 }
 .emoji-stage:active{transform:scale(0.94)}
-.en-hint{font-size:13px;color:var(--muted);font-weight:500;margin-bottom:4px}
+.en-hint{font-size:13px;color:var(--muted);font-weight:500;margin-bottom:2px}
 
 /* Live Bengali Word Preview */
 .word-preview{
-  min-height:68px;min-width:200px;max-width:100%;padding:8px 20px;margin:6px 0 10px;
-  border-radius:16px;background:var(--bg);border:2px dashed #c8d2cd;
+  min-height:54px;min-width:190px;max-width:100%;padding:6px 18px;margin:4px 0 8px;
+  border-radius:14px;background:var(--bg);border:2px dashed #c8d2cd;
   display:flex;align-items:center;justify-content:center;
-  font-size:44px;font-weight:700;line-height:1.25;letter-spacing:0.01em;
+  font-size:36px;font-weight:700;line-height:1.25;letter-spacing:0.01em;
   color:var(--ink);transition:all .2s;
 }
-.word-preview.empty{color:#9ca8a3;font-size:20px;font-weight:500}
+.word-preview.empty{color:#9ca8a3;font-size:17px;font-weight:500}
 .word-preview.ok{
   background:var(--accent-soft);border-style:solid;border-color:var(--accent);
   color:var(--accent-dark);transform:scale(1.04);
 }
 .word-preview.try{
   background:var(--amber-bg);border-style:solid;border-color:var(--amber-border);
+  animation:softShake .4s ease;
+}
+@keyframes softShake{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-6px)}
+  40%{transform:translateX(6px)}
+  60%{transform:translateX(-4px)}
+  80%{transform:translateX(4px)}
 }
 
 /* Placed tile slots */
 .slots-row{
-  display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
-  margin-bottom:4px;
+  display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;
+  margin-bottom:2px;
 }
 .slot{
-  min-width:44px;height:44px;padding:0 10px;border-radius:12px;
+  min-width:38px;height:38px;padding:0 8px;border-radius:10px;
   border:2px dashed #cdd5d1;background:var(--surface);
-  display:grid;place-items:center;font-size:22px;font-weight:700;color:var(--ink);
+  display:grid;place-items:center;font-size:20px;font-weight:700;color:var(--ink);
   transition:all .15s;
 }
 .slot.filled{border-style:solid;border-color:#b8c7c0;background:var(--surface-2);cursor:pointer}
@@ -189,11 +197,11 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
 /* Action row */
 .action-row{
-  display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0 12px;
+  display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 8px;
 }
 .act-btn{
-  display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 16px;
-  border-radius:12px;background:var(--surface);border:1.5px solid var(--border);
+  display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 14px;
+  border-radius:11px;background:var(--surface);border:1.5px solid var(--border);
   font-size:14px;font-weight:600;color:var(--ink);
 }
 .act-btn:active{transform:scale(0.96)}
@@ -201,19 +209,19 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
 /* Tile Tray */
 .tray{
-  display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
-  padding:4px 0;
+  display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
+  padding:2px 0;
 }
 .tile{
-  min-width:66px;min-height:70px;padding:8px 12px;border-radius:16px;
+  min-width:58px;min-height:56px;padding:6px 10px;border-radius:14px;
   background:var(--surface);border:2px solid var(--border);
   box-shadow:0 3px 0 #dce1de;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
   transition:transform .1s,opacity .15s,border-color .15s,box-shadow .15s;
 }
 .tile:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #dce1de}
-.tile-char{font-size:32px;font-weight:700;line-height:1.15}
-.tile-sub{font-size:11px;font-weight:600;color:var(--amber);line-height:1}
+.tile-char{font-size:27px;font-weight:700;line-height:1.15}
+.tile-sub{font-size:10px;font-weight:600;color:var(--amber);line-height:1}
 .tile.kar{
   background:var(--amber-bg);border-color:var(--amber-border);
   box-shadow:0 3px 0 #e6be78;color:var(--amber);
@@ -232,8 +240,8 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 }
 
 .feedback-banner{
-  min-height:32px;margin-top:10px;display:flex;align-items:center;justify-content:center;
-  font-size:18px;font-weight:700;color:var(--accent-dark);
+  min-height:26px;margin-top:8px;display:flex;align-items:center;justify-content:center;
+  font-size:15px;font-weight:700;color:var(--accent-dark);text-align:center;
 }
 .feedback-banner.try{color:var(--amber)}
 
@@ -323,9 +331,9 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .nav-ic{font-size:19px;line-height:1}
 
 @media (max-width:380px){
-  .word-preview{font-size:38px}
-  .tile{min-width:58px;min-height:64px;padding:6px 10px}
-  .tile-char{font-size:28px}
+  .word-preview{font-size:32px}
+  .tile{min-width:54px;min-height:54px;padding:5px 8px}
+  .tile-char{font-size:25px}
 }
 </style>
 </head>
@@ -636,31 +644,46 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   };
   const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 
+  function wordCleanHits(id) {
+    const r = state.words[id];
+    if (!r) return 0;
+    if (typeof r.cleanHits === 'number') return r.cleanHits;
+    return (r.misses || 0) === 0 ? (r.hits || 0) : 0;
+  }
+
+  function isWordMastered(id) {
+    const r = state.words[id];
+    return !!r && wordCleanHits(id) >= 2 && (r.misses || 0) === 0;
+  }
+
   function buildTray(wordObj) {
     const target = toTiles(wordObj.w);
-    const items = target.map((ch, idx) => ({ id: `t${idx}`, ch, isKar: !!KAR_INFO[ch] }));
-    const usedChars = new Set(target);
+    const practiced = wordCleanHits(wordObj.id) >= 1;
+    const uniqueChars = [...new Set(target)];
+    const items = uniqueChars.map(ch => ({ ch, isKar: !!KAR_INFO[ch] }));
+    const usedChars = new Set(uniqueChars);
 
-    // 2 letter distractors
+    // Letter distractors (more on practiced words; tiles stay reusable)
     const candLetters = shuffle(LETTER_POOL.filter(c => !usedChars.has(c)));
-    const extraLetters = target.length <= 3 ? 3 : 2;
+    const targetLetterCount = uniqueChars.filter(c => !KAR_INFO[c]).length;
+    const extraLetters = (targetLetterCount <= 2 ? 4 : 3) + (practiced ? 2 : 0);
     for (let i = 0; i < extraLetters && i < candLetters.length; i++) {
-      items.push({ id: `dl${i}`, ch: candLetters[i], isKar: false });
+      items.push({ ch: candLetters[i], isKar: false });
     }
 
-    // 1-2 kar distractors for stages 3-5
+    // Kar distractors for stages 3-5
     if (wordObj.s >= 3) {
       const stageKars = wordObj.s === 3
-        ? ['\u09be','\u09bf','\u09c0']
-        : ['\u09be','\u09bf','\u09c0','\u09c1','\u09c7','\u09cb','\u0981'];
+        ? ['\u09be','\u09bf','\u09c0','\u09c1']
+        : ['\u09be','\u09bf','\u09c0','\u09c1','\u09c7','\u09cb','\u09cc','\u0981'];
       const candKars = shuffle(stageKars.filter(k => !usedChars.has(k)));
-      const extraKars = wordObj.s === 3 ? 1 : 2;
+      const extraKars = 2 + (practiced ? 1 : 0);
       for (let i = 0; i < extraKars && i < candKars.length; i++) {
-        items.push({ id: `dk${i}`, ch: candKars[i], isKar: true });
+        items.push({ ch: candKars[i], isKar: true });
       }
     }
 
-    // Put letters first then kars (shuffled within each group) so kids build reliable visual rhythm
+    // Put letters first then kars (shuffled within each group)
     const letters = shuffle(items.filter(x => !x.isKar));
     const kars = shuffle(items.filter(x => x.isKar));
     return [...letters, ...kars];
@@ -668,7 +691,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
   function stageMastery(stageId) {
     const list = WORDS.filter(w => w.s === stageId);
-    const mastered = list.filter(w => (state.words[w.id]?.hits || 0) >= 1 && (state.words[w.id]?.misses || 0) === 0).length;
+    const mastered = list.filter(w => isWordMastered(w.id)).length;
     return { total: list.length, mastered };
   }
 
@@ -704,11 +727,12 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       }
     }
 
-    // Prefer unseen/unmastered words from selected stage first
+    // Prefer unseen, then 1-hit (needs 2nd confirmation), then mastered
     const pool = WORDS.filter(w => w.s === stageId && !seenIds.has(w.id));
-    const unmastered = shuffle(pool.filter(w => !(state.words[w.id]?.hits > 0)));
-    const mastered = shuffle(pool.filter(w => (state.words[w.id]?.hits || 0) > 0));
-    for (const w of [...unmastered, ...mastered]) {
+    const unseen = shuffle(pool.filter(w => wordCleanHits(w.id) === 0));
+    const confirming = shuffle(pool.filter(w => wordCleanHits(w.id) === 1 && !isWordMastered(w.id)));
+    const mastered = shuffle(pool.filter(w => isWordMastered(w.id)));
+    for (const w of [...unseen, ...confirming, ...mastered]) {
       if (chosen.length >= 6) break;
       chosen.push(w);
       seenIds.add(w.id);
@@ -721,9 +745,11 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       idx: 0,
       firstTryCount: 0,
       tray: [],
-      placed: [], // array of tray item ids
+      placed: [], // array of characters (reusable tiles)
       hadMistake: false,
-      hintTileId: null,
+      usedHint: false,
+      hintsUsed: 0,
+      hintChar: null,
       status: 'playing', // 'playing' | 'try' | 'ok'
       feedback: ''
     };
@@ -747,22 +773,19 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     round.tray = buildTray(w);
     round.placed = [];
     round.hadMistake = false;
-    round.hintTileId = null;
+    round.usedHint = false;
+    round.hintsUsed = 0;
+    round.hintChar = null;
     round.status = 'playing';
     round.feedback = '';
   }
 
-  function placedTiles() {
-    return round.placed.map(id => round.tray.find(t => t.id === id)).filter(Boolean);
-  }
-
-  function tapTrayTile(tileId) {
+  function tapTrayTile(ch) {
     if (!round || round.status === 'ok') return;
-    if (round.placed.includes(tileId)) return;
     if (round.placed.length >= round.target.length) return;
 
-    round.placed.push(tileId);
-    round.hintTileId = null;
+    round.placed.push(ch);
+    round.hintChar = null;
     round.status = 'playing';
     round.feedback = '';
     fxTap();
@@ -795,8 +818,9 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
   function showHint() {
     if (!round || round.status === 'ok') return;
-    // If any already-placed tile doesn't match prefix, trim back to longest valid prefix
-    const cur = placedTiles().map(t => t.ch);
+    if (!round.hadMistake || round.hintsUsed >= 1) return;
+    // Trim back to longest valid prefix, glow the next needed tile, and mark assisted
+    const cur = round.placed;
     let good = 0;
     while (good < cur.length && cur[good] === round.target[good]) good++;
     if (good < cur.length) {
@@ -804,30 +828,38 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     }
     const nextChar = round.target[round.placed.length];
     if (!nextChar) return;
-    const match = round.tray.find(t => t.ch === nextChar && !round.placed.includes(t.id));
-    if (match) {
-      round.hintTileId = match.id;
-      fxTap();
-      render();
-    }
+    round.usedHint = true;
+    round.hintsUsed += 1;
+    round.hintChar = nextChar;
+    round.status = 'playing';
+    fxTap();
+    render();
   }
 
   function checkWord() {
+    const curRound = round;
     const w = round.items[round.idx];
-    const built = composeWord(placedTiles().map(t => t.ch));
+    const built = composeWord(round.placed);
     const expected = composeWord(round.target);
     if (built === expected) {
-      const wasFirst = !round.hadMistake;
+      const wasFirst = !round.hadMistake && !round.usedHint;
       round.status = 'ok';
       if (wasFirst) round.firstTryCount += 1;
       const praises = ['খুব ভালো!', 'দারুণ!', 'সাবাশ!', 'একদম ঠিক!'];
       const pIdx = Math.floor(Math.random() * praises.length);
       round.feedback = praises[pIdx];
 
-      const rec = state.words[w.id] || { hits: 0, misses: 0 };
+      const prev = state.words[w.id];
+      const rec = prev
+        ? { hits: prev.hits || 0, misses: prev.misses || 0, cleanHits: wordCleanHits(w.id) }
+        : { hits: 0, misses: 0, cleanHits: 0 };
       rec.hits += 1;
-      if (wasFirst) rec.misses = Math.max(0, rec.misses - 1);
-      else rec.misses += 1;
+      if (wasFirst) {
+        rec.cleanHits += 1;
+        rec.misses = Math.max(0, rec.misses - 1);
+      } else {
+        rec.misses += 1;
+      }
       state.words[w.id] = rec;
       state.totalSolved += 1;
       if (wasFirst) state.totalFirstTry += 1;
@@ -838,14 +870,14 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       playMp3(wasFirst && Math.random() < 0.45 ? `praise${pIdx + 1}` : w.id, w.w);
 
       setTimeout(() => {
-        if (!round || screen !== 'round') return;
+        if (round !== curRound || screen !== 'round') return;
         if (round.idx + 1 < round.items.length) {
           round.idx += 1;
           loadCurrentWord();
           render();
           if (state.autoSpeak) {
             setTimeout(() => {
-              if (screen === 'round' && round) {
+              if (round === curRound && screen === 'round') {
                 const nw = round.items[round.idx];
                 playMp3(nw.id, nw.w);
               }
@@ -864,7 +896,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       const firstMiss = !round.hadMistake;
       round.hadMistake = true;
       round.status = 'try';
-      round.feedback = 'আবার চেষ্টা করো — ভুল অক্ষরে ট্যাপ করে বদলাও!';
+      round.feedback = 'আবার চেষ্টা করো — মুছে আবার সাজাও!';
       fxWrong();
       if (firstMiss) playMp3('try', 'আবার চেষ্টা করো!');
       render();
@@ -908,43 +940,44 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       `<div class="pdot ${i < round.idx ? 'done' : i === round.idx ? 'current' : ''}"></div>`
     ).join('');
 
-    const placed = placedTiles();
-    const previewStr = placed.length ? composeWord(placed.map(t => t.ch)) : 'নিচের অক্ষরে ট্যাপ করো';
+    const placed = round.placed;
+    const previewStr = placed.length ? composeWord(placed) : 'নিচের অক্ষরে ট্যাপ করো';
     const previewCls = ['word-preview'];
     if (!placed.length) previewCls.push('empty');
     if (round.status === 'ok') previewCls.push('ok');
     else if (round.status === 'try') previewCls.push('try');
 
-    const canonPlaced = canonicalizeTiles(placed.map(t => t.ch));
-    const canonTarget = canonicalizeTiles(round.target);
     let slotsHtml = '';
     for (let i = 0; i < round.target.length; i++) {
-      const tile = placed[i];
-      if (tile) {
+      const ch = placed[i];
+      if (ch) {
+        const isKar = !!KAR_INFO[ch];
         const cls = ['slot', 'filled'];
-        if (tile.isKar) cls.push('kar');
+        if (isKar) cls.push('kar');
         if (round.status === 'ok') cls.push('ok');
-        else if (round.status === 'try' && canonPlaced[i] !== canonTarget[i]) cls.push('wrong-pos');
-        const disp = tile.isKar ? KAR_INFO[tile.ch].disp : tile.ch;
+        const disp = isKar ? KAR_INFO[ch].disp : ch;
         slotsHtml += `<button class="${cls.join(' ')}" onclick="window.__rmSlot(${i})" aria-label="মুছো">${disp}</button>`;
       } else {
         slotsHtml += `<div class="slot"></div>`;
       }
     }
 
-    const trayHtml = round.tray.map(t => {
-      const isUsed = round.placed.includes(t.id);
-      const isHint = round.hintTileId === t.id;
+    const showKarLabels = wordCleanHits(w.id) === 0;
+    const trayHtml = round.tray.map((t, idx) => {
+      const isHint = round.hintChar === t.ch;
       const cls = ['tile'];
       if (t.isKar) cls.push('kar');
-      if (isUsed) cls.push('used');
       if (isHint) cls.push('hint');
       const disp = t.isKar ? KAR_INFO[t.ch].disp : t.ch;
-      const sub = t.isKar ? `<span class="tile-sub">${KAR_INFO[t.ch].name}</span>` : '';
-      return `<button class="${cls.join(' ')}" data-ch="${t.ch}" data-id="${t.id}" ${isUsed || round.status === 'ok' ? 'disabled' : ''} onclick="window.__tapTile('${t.id}')">
+      const sub = t.isKar && showKarLabels ? `<span class="tile-sub">${KAR_INFO[t.ch].name}</span>` : '';
+      return `<button class="${cls.join(' ')}" data-ch="${t.ch}" ${round.status === 'ok' ? 'disabled' : ''} onclick="window.__tapTile(${idx})">
         <span class="tile-char">${disp}</span>${sub}
       </button>`;
     }).join('');
+
+    const hintBtnHtml = round.hadMistake
+      ? `<button class="act-btn" id="btnHint" ${round.status === 'ok' || round.hintsUsed >= 1 ? 'disabled' : ''} onclick="window.__hint()">💡 সাহায্য${round.hintsUsed >= 1 ? ' (১/১)' : ''}</button>`
+      : '';
 
     return `
       <div class="play-head">
@@ -966,7 +999,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
       <div class="action-row">
         <button class="act-btn" id="btnBack" ${!round.placed.length || round.status === 'ok' ? 'disabled' : ''} onclick="window.__backspace()">⌫ মুছো</button>
-        <button class="act-btn" id="btnHint" ${round.status === 'ok' ? 'disabled' : ''} onclick="window.__hint()">💡 সাহায্য</button>
+        ${hintBtnHtml}
       </div>
 
       <div class="tray" id="tileTray">${trayHtml}</div>
@@ -1016,7 +1049,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       </div>
       <div class="word-grid">
         ${list.map(w => {
-          const mastered = (state.words[w.id]?.hits || 0) >= 1 && (state.words[w.id]?.misses || 0) === 0;
+          const mastered = isWordMastered(w.id);
           const parts = toTiles(w.w).map(ch => KAR_INFO[ch] ? KAR_INFO[ch].disp : ch).join(' + ');
           return `
             <button class="wcard ${mastered ? 'mastered' : ''}" onclick="window.__playWord('${w.id}','${w.w}')">
@@ -1033,7 +1066,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
   function renderProgress() {
     const acc = state.totalSolved ? Math.round((state.totalFirstTry / state.totalSolved) * 100) : 0;
-    const masteredAll = WORDS.filter(w => (state.words[w.id]?.hits || 0) >= 1 && (state.words[w.id]?.misses || 0) === 0).length;
+    const masteredAll = WORDS.filter(w => isWordMastered(w.id)).length;
     const weak = getWeakWords();
 
     const rows = STAGES.map(st => {
@@ -1128,7 +1161,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   window.__startStage = s => startRound(s, false);
   window.__startWeak = () => startRound(recommendedStage(), true);
   window.__goHome = () => { stopAudio(); screen = 'home'; round = null; render(); };
-  window.__tapTile = id => tapTrayTile(id);
+  window.__tapTile = idx => { if (round && round.tray[idx]) tapTrayTile(round.tray[idx].ch); };
   window.__rmSlot = i => removePlacedAt(i);
   window.__backspace = () => backspace();
   window.__hint = () => showHint();
